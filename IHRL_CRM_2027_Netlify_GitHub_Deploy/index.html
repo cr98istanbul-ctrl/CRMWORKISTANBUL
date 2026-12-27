@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Istanbul Hotel & Resort — CRM & Stamp Inventory 2027 (v14)</title>
+  <style>
+    :root {
+      --crimson: #c8102e;
+      --crimson-dark: #990b22;
+      --gold: #c59b27;
+      --gold-soft: #f5ebd0;
+      --rose: #b36b79;
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --ink: #24191b;
+      --muted: #6e5a5f;
+      --border: #e6d8c3;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", Inter, system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+    header {
+      background: linear-gradient(135deg, #ffffff 0%, #fff6f7 55%, #fdf6e4 100%);
+      border-bottom: 3px solid var(--gold);
+      padding: 14px 22px;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 20;
+      box-shadow: 0 4px 16px rgba(200,16,46,0.08);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      background: var(--crimson); color: #fff; font-weight: 800; font-size: 15px;
+      padding: 10px 13px; border-radius: 10px; border: 2px solid var(--gold);
+    }
+    .brand h1 { margin: 0; font-size: 19px; color: var(--crimson); font-style: italic; }
+    .brand .sub { font-size: 12px; color: var(--gold); font-weight: 700; }
+    .brand .tag { font-size: 11.5px; color: var(--rose); font-style: italic; }
+    .role-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge {
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--gold); background: var(--gold-soft); color: var(--crimson-dark);
+    }
+    .container { max-width: 1380px; margin: 0 auto; padding: 18px 22px 54px; }
+    .setup-strip {
+      background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--crimson);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .setup-strip input { max-width: 420px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px;
+      box-shadow: 0 2px 10px rgba(36,25,27,0.04); margin-bottom: 12px;
+    }
+    .card .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .card .v { font-size: 22px; font-weight: 800; color: var(--crimson); margin-top: 4px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tab-btn {
+      background: #fff; color: var(--crimson-dark); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 9px; cursor: pointer; font-size: 12.5px; font-weight: 700;
+    }
+    .tab-btn.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    label { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    input, select {
+      width: 100%; background: #fffdf9; color: var(--ink); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 13px;
+    }
+    button {
+      background: var(--crimson); color: #fff; border: 0; border-radius: 8px;
+      padding: 8px 13px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    button.gold { background: var(--gold); color: #fff; }
+    button.secondary { background: #efe5d5; color: var(--ink); border: 1px solid var(--border); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { border-bottom: 1px solid #f0e6d6; padding: 8px 10px; text-align: left; white-space: nowrap; }
+    th { background: #fdf6e4; color: var(--crimson-dark); font-weight: 800; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+    .status-msg { font-size: 12.5px; font-weight: 600; color: var(--ok); }
+    .section-hdr { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  
+    @media print {
+      header, .setup-strip, .tabs, .write-only, .admin-only, .no-print, #authModal { display: none !important; }
+      body { background: #fff !important; }
+      .panel { display: block !important; page-break-inside: avoid; }
+      .card { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark">IHRL</div>
+      <div>
+        <h1>Istanbul Hotel & Resort</h1>
+        <div class="sub">CRM & Stamp Inventory 2027 • Monthly & Yearly Ledgers</div>
+        <div class="tag">Discover Istanbul at Kuakata • HQ: Road 15, House 44, 2nd Floor, Jobeda Villa</div>
+      </div>
+    </div>
+    <div class="role-bar">
+      <span id="liveDateBadge" class="badge">Sunday, 27 December 2026</span>
+      <span id="roleBadge" class="badge">ADMIN: MD Refat Chowdhury Sagor</span>
+      <button class="secondary" onclick="openAuth()">PIN / View Link</button>
+      <button class="gold" onclick="pushAll()">1-Click Push to GS</button>
+      <button class="secondary" onclick="pullAll()">Pull from GS</button>
+      <button class="secondary no-print" onclick="printAllReportsPDF()">All Reports PDF</button>
+      <button class="secondary no-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="setup-strip write-only">
+      <div style="flex:1;min-width:260px">
+        <label style="margin:0 0 4px">Easy Google Apps Script Web App URL (paste once & save)</label>
+        <div style="display:flex;gap:8px">
+          <input id="quickGsUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+          <button onclick="saveQuickUrl()">Save URL</button>
+        </div>
+      </div>
+      <div id="bridgeStatus" class="status-msg">Local DB ready • Paste /exec URL to sync</div>
+    </div>
+
+    <div class="grid-4" id="kpiGrid"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('dashboard',this)">Dashboard</button>
+      <button class="tab-btn" onclick="showTab('daily',this)">Work Sheet</button>
+      <button class="tab-btn" onclick="showTab('receive',this)">Receiving Stamp Ledger</button>
+      <button class="tab-btn" onclick="showTab('empstock',this)">Employee Stamp In Hand</button>
+      <button class="tab-btn" onclick="showTab('void',this)">Void Stamp Log</button>
+      <button class="tab-btn" onclick="showTab('correction',this)">Correction Stamp & Fee</button>
+      <button class="tab-btn" onclick="showTab('mgmt',this)">Management Use</button>
+      <button class="tab-btn" onclick="showTab('p2026',this)">Purchase Stamp Ledger 2026</button>
+      <button class="tab-btn" onclick="showTab('u2026',this)">Stamp Usage Summary 2026</button>
+      <button class="tab-btn" onclick="showTab('u2027',this)">Stamp Usage Summary 2027</button>
+      <button class="tab-btn" onclick="showTab('p2027',this)">Purchase 2027</button>
+      <button class="tab-btn" onclick="showTab('links',this)">View Links</button>
+      <button class="tab-btn" onclick="showTab('audit',this)">Audit Log</button>
+    </div>
+
+    <section id="tab-dashboard" class="panel active">
+      <div class="card">
+        <div class="section-hdr">
+          <h3 style="margin:0;color:var(--crimson)">Current Date Full Data (<span id="currDateTitle"></span>)</h3>
+          <button type="button" class="secondary no-print" onclick="printLedger('tab-dashboard','Current Date Full Report')">Generate PDF</button>
+        </div>
+        <div class="table-wrap"><table id="currDateSummaryTable"></table></div>
+      </div>
+
+      <div class="card">
+        <div class="section-hdr">
+          <h3 style="margin:0;color:var(--crimson)">2027 Stock In Hand (Live)</h3>
+          <div style="display:flex;gap:8px"><button class="secondary" onclick="showTab('daily', document.querySelectorAll('.tab-btn')[1])">Open Work Sheet</button><button type="button" class="secondary no-print" onclick="printLedger('tab-dashboard','Dashboard & Work Sheet')">Generate PDF</button></div>
+        </div>
+        <div id="stockAlert" style="display:none;margin:6px 0 4px;padding:8px 12px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:12.5px;font-weight:700"></div>
+        <div class="table-wrap"><table id="stockTable"></table></div>
+      </div>
+
+      <div class="card">
+        <div class="section-hdr">
+          <h3 style="margin:0;color:var(--crimson)">Employee Stamp In Hand (Live Balance)</h3>
+          <div style="display:flex;gap:8px">
+            <button class="secondary" onclick="showTab('empstock', document.querySelectorAll('.tab-btn')[3])">Full Employee Ledger</button>
+            <button type="button" class="secondary no-print" onclick="printLedger('tab-empstock','Employee Stamp In Hand Report')">Generate PDF</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="dashEmpStockTable"></table></div>
+      </div>
+
+      <div class="card">
+        <div class="section-hdr">
+          <h3 style="margin:0;color:var(--crimson)">Daily Work Sheet (Dashboard Live View)</h3>
+          <div style="display:flex;gap:8px"><button class="secondary" onclick="showTab('daily', document.querySelectorAll('.tab-btn')[1])">+ Add Work Sheet</button><button type="button" class="secondary no-print" onclick="printLedger('tab-dashboard','Daily Work Sheet Report')">Generate PDF</button></div>
+        </div>
+        <div class="table-wrap"><table id="dashWorkTable"></table></div>
+      </div>
+
+      <div class="row">
+        <div class="card">
+          <h4 style="margin:0 0 6px;color:var(--crimson-dark)">CRM Staff (10)</h4>
+          <ul id="staffList" style="margin:0;padding-left:18px;font-size:13px;line-height:1.7"></ul>
+        </div>
+        <div class="card">
+          <h4 style="margin:0 0 6px;color:var(--crimson-dark)">Approvals & Rates</h4>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 8px">100 Tk (eff 102, Sept 15 special 30 Tk), 50 Tk (eff 52), 25 Tk (eff 27).</p>
+          <div id="signOffList" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-daily" class="panel">
+      <div class="card write-only">
+        <div class="section-hdr"><h3 style="margin:0 0 8px;color:var(--crimson)">Add Daily Work</h3><button type="button" class="secondary no-print" onclick="printLedger('tab-daily','Work Sheet Ledger')">Generate PDF</button></div>
+        <div class="row">
+          <div><label>Date</label><input type="date" id="dw_date" value="2026-12-26" /></div>
+          <div><label>Employee</label><select id="dw_emp"></select></div>
+          <div><label>Deed Print</label><input type="number" id="dw_deed" value="0" /></div>
+          <div><label>Sub-Kabla</label><input type="number" id="dw_sub" value="0" /></div>
+          <div><label>ERP</label><input type="number" id="dw_erp" value="0" /></div>
+          <div><label>Note Sheet</label><input type="number" id="dw_note" value="0" /></div>
+          <div><label>Investor Call</label><input type="number" id="dw_call" value="0" /></div>
+          <div><label>Delivery</label><input type="number" id="dw_del" value="0" /></div>
+          <div><label>Copy</label><input type="number" id="dw_copy" value="0" /></div>
+          <div><label>File Mgmt</label><input type="number" id="dw_file" value="0" /></div>
+          <div><label>Others</label><input type="number" id="dw_oth" value="0" /></div>
+        </div>
+        <button onclick="addDailyWork()">Save Daily Work</button>
+      </div>
+      <div class="table-wrap"><table id="dailyTable"></table></div>
+    </section>
+
+    <section id="tab-receive" class="panel">
+      <div class="card write-only">
+        <div class="section-hdr"><h3 style="margin:0 0 8px;color:var(--crimson)">Add Stamp Receive</h3><button type="button" class="secondary no-print" onclick="printLedger('tab-receive','Receiving Stamp Ledger')">Generate PDF</button></div>
+        <div class="row">
+          <div><label>Date</label><input type="date" id="sr_date" value="2027-01-02" /></div>
+          <div><label>Challan</label><input id="sr_challan" /></div>
+          <div><label>Source</label><input id="sr_source" /></div>
+          <div><label>Issued To (Employee)</label><select id="sr_emp"></select></div>
+          <div><label>Qty 100</label><input type="number" id="sr_100" value="0" /></div>
+          <div><label>Qty 50</label><input type="number" id="sr_50" value="0" /></div>
+          <div><label>Qty 25</label><input type="number" id="sr_25" value="0" /></div>
+          <div><label>Verified By</label><input id="sr_ver" value="Habibur Rahman (HOD)" /></div>
+          <div><label>Remarks</label><input id="sr_rem" /></div>
+        </div>
+        <button onclick="addStampReceive()">Save Receive</button>
+      </div>
+      <div class="table-wrap"><table id="receiveTable"></table></div>
+    </section>
+
+    <section id="tab-empstock" class="panel">
+      <div class="card">
+        <div class="section-hdr">
+          <h3 style="margin:0;color:var(--crimson)">Employee Stamp Balance (Received − Deed − Void − Correction − Mgmt)</h3>
+          <button type="button" class="secondary no-print" onclick="printLedger('tab-empstock','Employee Stamp In Hand Ledger')">Generate PDF</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:0 0 8px">Deed formula: 100 Tk × 1, 50 Tk × 3, 25 Tk × 2 per deed. Unassigned legacy entries (if any) are shown in Central Pool.</p>
+        <div class="table-wrap"><table id="empStockTable"></table></div>
+      </div>
+    </section>
+
+    <section id="tab-void" class="panel">
+      <div class="card write-only">
+        <div class="section-hdr"><h3 style="margin:0 0 8px;color:var(--crimson)">Add Void Entry</h3><button type="button" class="secondary no-print" onclick="printLedger('tab-void','Void Stamp Log Ledger')">Generate PDF</button></div>
+        <div class="row">
+          <div><label>Date</label><input type="date" id="vo_date" value="2027-01-02" /></div>
+          <div><label>Ref</label><input id="vo_ref" /></div>
+          <div><label>Denom</label><select id="vo_denom"><option>100 Tk</option><option>50 Tk</option><option>25 Tk</option></select></div>
+          <div><label>Employee</label><select id="vo_emp"></select></div>
+          <div><label>Qty</label><input type="number" id="vo_qty" value="1" /></div>
+          <div><label>Reason</label><input id="vo_reason" /></div>
+          <div><label>Approved By</label><input id="vo_app" value="CRM (HOD)" /></div>
+          <div><label>Remarks</label><input id="vo_rem" /></div>
+        </div>
+        <button onclick="addVoidEntry()">Save Void</button>
+      </div>
+      <div class="table-wrap"><table id="voidTable"></table></div>
+    </section>
+
+    <section id="tab-correction" class="panel">
+      <div class="card write-only">
+        <div class="section-hdr"><h3 style="margin:0 0 8px;color:var(--crimson)">Add Correction Fee</h3><button type="button" class="secondary no-print" onclick="printLedger('tab-correction','Correction Stamp & Fee Ledger')">Generate PDF</button></div>
+        <div class="row">
+          <div><label>MR No</label><input id="cf_mr" /></div>
+          <div><label>MR Date</label><input type="date" id="cf_date" /></div>
+          <div><label>Shareholder</label><input id="cf_name" /></div>
+          <div><label>Employee</label><select id="cf_emp"></select></div>
+          <div><label>Phone</label><input id="cf_phone" /></div>
+          <div><label>Ref</label><input id="cf_ref" /></div>
+          <div><label>Fee BDT</label><input type="number" id="cf_fee" value="0" /></div>
+          <div><label>100</label><input type="number" id="cf_100" value="0" /></div>
+          <div><label>50</label><input type="number" id="cf_50" value="0" /></div>
+          <div><label>25</label><input type="number" id="cf_25" value="0" /></div>
+          <div><label>Notes</label><input id="cf_notes" /></div>
+        </div>
+        <button onclick="addCorrectionFee()">Save Correction</button>
+      </div>
+      <div class="table-wrap"><table id="correctionTable"></table></div>
+    </section>
+
+    <section id="tab-mgmt" class="panel">
+      <div class="card write-only">
+        <div class="section-hdr"><h3 style="margin:0 0 8px;color:var(--crimson)">Add Management Use</h3><button type="button" class="secondary no-print" onclick="printLedger('tab-mgmt','Management Use Ledger')">Generate PDF</button></div>
+        <div class="row">
+          <div><label>Date</label><input type="date" id="mu_date" /></div>
+          <div><label>Dept / Director</label><input id="mu_dept" /></div>
+          <div><label>Employee</label><select id="mu_emp"></select></div>
+          <div><label>100</label><input type="number" id="mu_100" value="0" /></div>
+          <div><label>50</label><input type="number" id="mu_50" value="0" /></div>
+          <div><label>25</label><input type="number" id="mu_25" value="0" /></div>
+          <div><label>Notes</label><input id="mu_notes" /></div>
+        </div>
+        <button onclick="addManagementUse()">Save Use</button>
+      </div>
+      <div class="table-wrap"><table id="mgmtTable"></table></div>
+    </section>
+
+    <section id="tab-p2026" class="panel"><div class="card"><div class="section-hdr"><h3 style="margin:0 0 8px;color:var(--crimson)">Purchase Stamp Ledger 2026 (20 Rows)</h3><button type="button" class="secondary no-print" onclick="printLedger('tab-p2026','Purchase Stamp Ledger 2026')">Generate PDF</button></div><div class="table-wrap"><table id="p2026Table"></table></div></div></section>
+    <section id="tab-u2026" class="panel"><div class="card"><div class="section-hdr"><h3 style="margin:0 0 8px;color:var(--crimson)">Stamp Usage Summary 2026 (2,622,420 BDT)</h3><button type="button" class="secondary no-print" onclick="printLedger('tab-u2026','Stamp Usage Summary 2026')">Generate PDF</button></div><div class="table-wrap"><table id="u2026Table"></table></div></div></section>
+    <section id="tab-u2027" class="panel"><div class="card"><div class="section-hdr"><h3 id="u2027Heading" style="margin:0 0 8px;color:var(--crimson)">Stamp Usage Summary 2027</h3><button type="button" class="secondary no-print" onclick="printLedger('tab-u2027','Stamp Usage Summary 2027')">Generate PDF</button></div><div class="table-wrap"><table id="u2027Table"></table></div></div></section>
+    <section id="tab-p2027" class="panel"><div class="card"><div class="section-hdr"><h3 style="margin:0 0 8px;color:var(--crimson)">Purchase 2027 (Opening 4,565 BDT)</h3><button type="button" class="secondary no-print" onclick="printLedger('tab-p2027','Purchase 2027 Ledger')">Generate PDF</button></div><div class="table-wrap"><table id="p2027Table"></table></div></div></section>
+
+    <section id="tab-links" class="panel">
+      <div class="card admin-only">
+        <div class="section-hdr"><h3 style="margin:0 0 8px;color:var(--crimson)">Generate Valid View-Only Links</h3><button type="button" class="secondary no-print" onclick="printLedger('tab-links','View Links Ledger')">Generate PDF</button></div>
+        <p style="font-size:12px;color:var(--muted);margin:0 0 8px">Default Audit Link: <span class="mono">?view_token=IHRL-VIEW-2027-AUDIT</span> (Read-Only)</p>
+        <div class="row">
+          <div><label>Recipient / Label</label><input id="linkLabel" placeholder="Audit / CFO View" /></div>
+          <div><label>Expiry</label><input type="date" id="linkExp" value="2027-12-31" /></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <button type="button" onclick="issueLink()">Generate View Link</button>
+          <button type="button" class="secondary" onclick="exportJSON()">Export JSON</button>
+          <button type="button" class="secondary" onclick="exportCSV()">Export CSV (Work)</button>
+          <button type="button" class="secondary" onclick="resetToSeed()">Reset Local DB to Seed</button>
+        </div>
+        <div id="linkFeedback" class="status-msg" style="margin-bottom:8px"></div>
+        <div class="table-wrap"><table id="tokensTable"></table></div>
+      </div>
+    </section>
+
+    <section id="tab-audit" class="panel"><div class="card"><div class="section-hdr"><h3 style="margin:0 0 8px;color:var(--crimson)">Bridge Audit Log</h3><button type="button" class="secondary no-print" onclick="printLedger('tab-audit','Bridge Audit Log')">Generate PDF</button></div><div class="table-wrap"><table id="auditTable"></table></div></div></section>
+  </div>
+
+  <div id="authModal" style="display:none;position:fixed;inset:0;background:rgba(36,25,27,0.55);align-items:center;justify-content:center;z-index:50">
+    <div class="card" style="width:min(420px,92vw)">
+      <h3 style="margin:0 0 10px;color:var(--crimson)">Admin/Editor PIN or View Token</h3>
+      <label>PIN (Admin: IHRL-ADMIN-2027 | Editor: IHRL-CRM-2027)</label>
+      <input id="mPin" type="password" style="margin-bottom:10px" />
+      <label>View-Only Token</label>
+      <input id="mTok" placeholder="IHRL-VIEW-2027-AUDIT" style="margin-bottom:12px" />
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="secondary" onclick="authModal.style.display='none'">Cancel</button>
+        <button onclick="applyAuth()">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SEED_DB = {"meta": {"org": "Istanbul Hotel & Resort Ltd.", "dept": "Customer Relation Management (CRM)", "headOfficeOld": "United Benison, House No-01, Road No-17, Block No-D, Banani, Dhaka-1213", "headOfficeNew": "Road 15, House No: 44, 2nd floor, Jobeda Villa (Relocated Dec 2026)", "mainAdmin": "MD Refat Chowdhury Sagor", "hod": "Habibur Rahman (HOD)", "signatories": ["CRM (HOD)", "A/C", "Audit", "CFO", "GROUP CFO"], "staff": ["Habibur Rahman (HOD)", "Aktar Hossain", "Abu Hasan", "Iqbal Hossen", "Babul Hira", "MD. Refat Chowdhury Sagor", "Mozumder", "Atikur Rahaman Nasir", "Torikul", "Abdul Aziz Khan"], "rates": {"100": {"face": 100, "comm": 2, "eff": 102, "specialCommSept15": 30}, "50": {"face": 50, "comm": 2, "eff": 52}, "25": {"face": 25, "comm": 2, "eff": 27}}, "opening2027": {"q100": 0, "q50": 53, "q25": 67, "valueBDT": 4565}}, "purchase2026": [{"month": "Opening Stock 30th july 2025 to 12th january 2026", "q100": 725, "p100": 100, "a100": 72500, "c100": 2, "ca100": 1450, "g100": 73950, "q50": 516, "p50": 50, "a50": 25800, "c50": 2, "ca50": 1032, "g50": 26832, "q25": 294, "p25": 25, "a25": 7350, "c25": 2, "ca25": 588, "g25": 7938, "grandTotal": 108720}, {"month": "January 13th 2026", "q100": 0, "p100": 100, "a100": 0, "c100": 2, "ca100": 0, "g100": 0, "q50": 1500, "p50": 50, "a50": 75000, "c50": 2, "ca50": 3000, "g50": 78000, "q25": 1000, "p25": 25, "a25": 25000, "c25": 2, "ca25": 2000, "g25": 27000, "grandTotal": 105000}, {"month": "February 2026", "q100": 0, "p100": 100, "a100": 0, "c100": 2, "ca100": 0, "g100": 0, "q50": 0, "p50": 50, "a50": 0, "c50": 2, "ca50": 0, "g50": 0, "q25": 0, "p25": 25, "a25": 0, "c25": 2, "ca25": 0, "g25": 0, "grandTotal": 0}, {"month": "March 2nd 2026", "q100": 500, "p100": 100, "a100": 50000, "c100": 2, "ca100": 1000, "g100": 51000, "q50": 1500, "p50": 50, "a50": 75000, "c50": 2, "ca50": 3000, "g50": 78000, "q25": 1000, "p25": 25, "a25": 25000, "c25": 2, "ca25": 2000, "g25": 27000, "grandTotal": 156000}, {"month": "April 9th 2026", "q100": 500, "p100": 100, "a100": 50000, "c100": 2, "ca100": 1000, "g100": 51000, "q50": 1500, "p50": 50, "a50": 75000, "c50": 2, "ca50": 3000, "g50": 78000, "q25": 1000, "p25": 25, "a25": 25000, "c25": 2, "ca25": 2000, "g25": 27000, "grandTotal": 156000}, {"month": "May 4th 2026", "q100": 500, "p100": 100, "a100": 50000, "c100": 2, "ca100": 1000, "g100": 51000, "q50": 1500, "p50": 50, "a50": 75000, "c50": 2, "ca50": 3000, "g50": 78000, "q25": 1000, "p25": 25, "a25": 25000, "c25": 2, "ca25": 2000, "g25": 27000, "grandTotal": 156000}, {"month": "May 11th 2026", "q100": 500, "p100": 100, "a100": 50000, "c100": 2, "ca100": 1000, "g100": 51000, "q50": 1500, "p50": 50, "a50": 75000, "c50": 2, "ca50": 3000, "g50": 78000, "q25": 1000, "p25": 25, "a25": 25000, "c25": 2, "ca25": 2000, "g25": 27000, "grandTotal": 156000}, {"month": "May 18th 2026", "q100": 500, "p100": 100, "a100": 50000, "c100": 2, "ca100": 1000, "g100": 51000, "q50": 1500, "p50": 50, "a50": 75000, "c50": 2, "ca50": 3000, "g50": 78000, "q25": 1000, "p25": 25, "a25": 25000, "c25": 2, "ca25": 2000, "g25": 27000, "grandTotal": 156000}, {"month": "May 25th 2026", "q100": 10, "p100": 100, "a100": 1000, "c100": 2, "ca100": 20, "g100": 1020, "q50": 3, "p50": 50, "a50": 150, "c50": 2, "ca50": 6, "g50": 156, "q25": 12, "p25": 25, "a25": 300, "c25": 2, "ca25": 24, "g25": 324, "grandTotal": 1500}, {"month": "June 14th 2026", "q100": 500, "p100": 100, "a100": 50000, "c100": 2, "ca100": 1000, "g100": 51000, "q50": 1500, "p50": 50, "a50": 75000, "c50": 2, "ca50": 3000, "g50": 78000, "q25": 1000, "p25": 25, "a25": 25000, "c25": 2, "ca25": 2000, "g25": 27000, "grandTotal": 156000}, {"month": "July 7th 2026", "q100": 500, "p100": 100, "a100": 50000, "c100": 2, "ca100": 1000, "g100": 51000, "q50": 1500, "p50": 50, "a50": 75000, "c50": 2, "ca50": 3000, "g50": 78000, "q25": 1000, "p25": 25, "a25": 25000, "c25": 2, "ca25": 2000, "g25": 27000, "grandTotal": 156000}, {"month": "August 9th 2026", "q100": 500, "p100": 100, "a100": 50000, "c100": 2, "ca100": 1000, "g100": 51000, "q50": 1500, "p50": 50, "a50": 75000, "c50": 2, "ca50": 3000, "g50": 78000, "q25": 1000, "p25": 25, "a25": 25000, "c25": 2, "ca25": 2000, "g25": 27000, "grandTotal": 156000}, {"month": "August 24th 2026", "q100": 500, "p100": 100, "a100": 50000, "c100": 2, "ca100": 1000, "g100": 51000, "q50": 1500, "p50": 50, "a50": 75000, "c50": 2, "ca50": 3000, "g50": 78000, "q25": 1000, "p25": 25, "a25": 25000, "c25": 2, "ca25": 2000, "g25": 27000, "grandTotal": 156000}, {"month": "September 6th 2026", "q100": 700, "p100": 100, "a100": 70000, "c100": 2, "ca100": 1400, "g100": 71400, "q50": 1500, "p50": 50, "a50": 75000, "c50": 2, "ca50": 3000, "g50": 78000, "q25": 1000, "p25": 25, "a25": 25000, "c25": 2, "ca25": 2000, "g25": 27000, "grandTotal": 176400}, {"month": "September 15th 2026", "q100": 360, "p100": 100, "a100": 36000, "c100": 30, "ca100": 10800, "g100": 46800, "q50": 0, "p50": 50, "a50": 0, "c50": 2, "ca50": 0, "g50": 0, "q25": 0, "p25": 25, "a25": 0, "c25": 2, "ca25": 0, "g25": 0, "grandTotal": 46800}, {"month": "September 24th 2026", "q100": 500, "p100": 100, "a100": 50000, "c100": 2, "ca100": 1000, "g100": 51000, "q50": 1500, "p50": 50, "a50": 75000, "c50": 2, "ca50": 3000, "g50": 78000, "q25": 1000, "p25": 25, "a25": 25000, "c25": 2, "ca25": 2000, "g25": 27000, "grandTotal": 156000}, {"month": "October 10th 2026", "q100": 500, "p100": 100, "a100": 50000, "c100": 2, "ca100": 1000, "g100": 51000, "q50": 1500, "p50": 50, "a50": 75000, "c50": 2, "ca50": 3000, "g50": 78000, "q25": 1000, "p25": 25, "a25": 25000, "c25": 2, "ca25": 2000, "g25": 27000, "grandTotal": 156000}, {"month": "October 27th 2026", "q100": 500, "p100": 100, "a100": 50000, "c100": 2, "ca100": 1000, "g100": 51000, "q50": 1500, "p50": 50, "a50": 75000, "c50": 2, "ca50": 3000, "g50": 78000, "q25": 1000, "p25": 25, "a25": 25000, "c25": 2, "ca25": 2000, "g25": 27000, "grandTotal": 156000}, {"month": "November 11th 2026", "q100": 1000, "p100": 100, "a100": 100000, "c100": 2, "ca100": 2000, "g100": 102000, "q50": 3000, "p50": 50, "a50": 150000, "c50": 2, "ca50": 6000, "g50": 156000, "q25": 2000, "p25": 25, "a25": 50000, "c25": 2, "ca25": 4000, "g25": 54000, "grandTotal": 312000}, {"month": "December 2026", "q100": 0, "p100": 100, "a100": 0, "c100": 2, "ca100": 0, "g100": 0, "q50": 0, "p50": 50, "a50": 0, "c50": 2, "ca50": 0, "g50": 0, "q25": 0, "p25": 25, "a25": 0, "c25": 2, "ca25": 0, "g25": 0, "grandTotal": 0}], "usage2026": [{"period": "30th July 2025 to November 28th 2026", "deeds": 8026, "q100": 8026, "r100": 102, "q50": 24078, "r50": 52, "q25": 16052, "r25": 27, "remarks": "Deeds Printed (8,026 deeds)", "amt100": 818652, "amt50": 1252056, "amt25": 433404, "total": 2504112}, {"period": "Management Use", "deeds": 0, "q100": 132, "r100": 102, "q50": 7, "r50": 52, "q25": 8, "r25": 27, "remarks": "Internal management usage", "amt100": 13464, "amt50": 364, "amt25": 216, "total": 14044}, {"period": "Account Receive (360 @ 130 Tk)", "deeds": 0, "q100": 360, "r100": 130, "q50": 0, "r50": 52, "q25": 0, "r25": 27, "remarks": "Sept 15 2026 special 30 Tk commission", "amt100": 46800, "amt50": 0, "amt25": 0, "total": 46800}, {"period": "Account Receive (10)", "deeds": 0, "q100": 10, "r100": 102, "q50": 3, "r50": 52, "q25": 12, "r25": 27, "remarks": "Account receive stamps", "amt100": 1020, "amt50": 156, "amt25": 324, "total": 1500}, {"period": "Void & Correction Without Fee", "deeds": 0, "q100": 74, "r100": 102, "q50": 59, "r50": 52, "q25": 13, "r25": 27, "remarks": "Voided & free corrections", "amt100": 7548, "amt50": 3068, "amt25": 351, "total": 10967}, {"period": "Correction With FEE", "deeds": 0, "q100": 193, "r100": 102, "q50": 319, "r50": 52, "q25": 154, "r25": 27, "remarks": "Fee-based corrections", "amt100": 19686, "amt50": 16588, "amt25": 4158, "total": 40432}, {"period": "December Current Stock", "deeds": 0, "q100": 0, "r100": 102, "q50": 53, "r50": 52, "q25": 67, "r25": 27, "remarks": "Carried forward to 2027", "amt100": 0, "amt50": 2756, "amt25": 1809, "total": 4565}], "purchase2027": [{"month": "Opening Stock 2027", "q100": 0, "q50": 53, "q25": 67, "remarks": "Carried forward from Dec 2026"}, {"month": "January 2027", "q100": 0, "q50": 0, "q25": 0, "remarks": ""}, {"month": "February 2027", "q100": 0, "q50": 0, "q25": 0, "remarks": ""}, {"month": "March 2027", "q100": 0, "q50": 0, "q25": 0, "remarks": ""}, {"month": "April 2027", "q100": 0, "q50": 0, "q25": 0, "remarks": ""}, {"month": "May 2027", "q100": 0, "q50": 0, "q25": 0, "remarks": ""}, {"month": "June 2027", "q100": 0, "q50": 0, "q25": 0, "remarks": ""}, {"month": "July 2027", "q100": 0, "q50": 0, "q25": 0, "remarks": ""}, {"month": "August 2027", "q100": 0, "q50": 0, "q25": 0, "remarks": ""}, {"month": "September 2027", "q100": 0, "q50": 0, "q25": 0, "remarks": ""}, {"month": "October 2027", "q100": 0, "q50": 0, "q25": 0, "remarks": ""}, {"month": "November 2027", "q100": 0, "q50": 0, "q25": 0, "remarks": ""}, {"month": "December 2027", "q100": 0, "q50": 0, "q25": 0, "remarks": ""}], "dailyWork": [{"id": "DW-001", "date": "2026-12-26", "employee": "MD. Refat Chowdhury Sagor", "deedPrint": 0, "subKabla": 0, "erp": 0, "noteSheet": 0, "investorCall": 0, "deedDelivery": 0, "deedCopy": 0, "fileMgmt": 0, "others": 0}], "stampReceive": [], "voidEntries": [], "correctionFee": [], "managementUse": [], "deedPrintedInfo": [{"sl": 1, "type": "Standard Deed (100x1 + 50x3 + 25x2)", "count": 0, "unitPrice": 300, "remarks": "2027 Printed Deeds"}, {"sl": 2, "type": "Sub-Kabla", "count": 0, "unitPrice": 0, "remarks": "2027 Sub-Kabla"}], "shareTokens": [{"token": "IHRL-VIEW-2027-AUDIT", "label": "Audit & Accounts View Link", "role": "viewer", "active": true, "createdAt": "2026-12-26 18:00:00", "expiresAt": "2027-12-31"}], "auditLog": [{"timestamp": "26/12/2026 17:26:59", "action": "push_all", "summary": "MD Refat Chowdhury Sagor | +0 / skip 0"}, {"timestamp": "26/12/2026 17:42:23", "action": "push_all", "summary": "MD Refat Chowdhury Sagor | +0 / skip 0"}, {"timestamp": "26/12/2026 17:47:14", "action": "daily_work", "summary": "MD Refat Chowdhury Sagor | +1 / skip 0"}]};
+    const DB_KEY = 'IHRL_BRAND_DB_2027_V14';
+    const LEGACY_DB_KEY = 'IHRL_BRAND_DB_2027_V13';
+    const URL_KEY = 'IHRL_GS_EXEC_URL';
+    let db = JSON.parse(localStorage.getItem(DB_KEY) || localStorage.getItem(LEGACY_DB_KEY) || 'null') || structuredClone(SEED_DB);
+    db.shareTokens = db.shareTokens || [];
+    db.auditLog = db.auditLog || [];
+    let gsUrl = localStorage.getItem(URL_KEY) || '';
+    let pin = 'IHRL-ADMIN-2027';
+    let session = detectSession();
+
+    function detectSession() {
+      const tok = new URLSearchParams(location.search).get('view_token');
+      if (!tok) return { role: 'admin', actor: 'MD Refat Chowdhury Sagor', token: '' };
+      if (tok === 'IHRL-VIEW-2027-AUDIT') return { role: 'viewer', actor: 'Audit & Accounts View Link', token: tok };
+      const found = (db.shareTokens || []).find(t => t.token === tok && t.active);
+      const exp = found && found.expiresAt && new Date() > new Date(found.expiresAt + 'T23:59:59');
+      if (found && !exp) return { role: 'viewer', actor: found.label, token: tok };
+      return { role: 'unauthorized', actor: 'Invalid/Expired Link', token: tok };
+    }
+    const canWrite = () => session.role === 'admin' || session.role === 'editor';
+    const isAdmin = () => session.role === 'admin';
+    const saveDB = () => localStorage.setItem(DB_KEY, JSON.stringify(db));
+
+    function saveQuickUrl() {
+      gsUrl = document.getElementById('quickGsUrl').value.trim();
+      localStorage.setItem(URL_KEY, gsUrl);
+      document.getElementById('bridgeStatus').textContent = gsUrl ? 'GS URL saved • Ready to sync' : 'Cleared';
+    }
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function getTodayISO() {
+      const now = new Date();
+      return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    }
+    function getFullDateLabel(d) {
+      const now = d ? new Date(d + 'T00:00:00') : new Date();
+      if (isNaN(now.getTime())) return String(d || '');
+      return now.toLocaleDateString('en-GB', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+    }
+    function getFullDateTimeLabel() {
+      const now = new Date();
+      return now.toLocaleString('en-GB', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+    }
+    function applyCurrentDateDefaults() {
+      const today = getTodayISO();
+      ['dw_date','sr_date','vo_date','cf_date','mu_date'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.dataset.userTouched) {
+          el.value = today;
+        }
+      });
+      const hdrDate = document.getElementById('liveDateBadge');
+      if (hdrDate) hdrDate.textContent = getFullDateTimeLabel();
+    }
+    function parseYM(str) {
+      if (!str) return null;
+      const iso = String(str).match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (iso) return { year: iso[1], ym: iso[1] + '-' + String(iso[2]).padStart(2,'0') };
+      const dmy = String(str).match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+      if (dmy) return { year: dmy[3], ym: dmy[3] + '-' + String(dmy[2]).padStart(2,'0') };
+      const months = {january:'01',february:'02',march:'03',april:'04',may:'05',june:'06',july:'07',august:'08',september:'09',october:'10',november:'11',december:'12'};
+      const low = String(str).toLowerCase();
+      const yr = (low.match(/202[5-7]/) || ['2026'])[0];
+      for (const k in months) if (low.includes(k)) return { year: yr, ym: yr + '-' + months[k] };
+      return { year: yr, ym: yr + '-01' };
+    }
+    function stock() {
+      const op = db.meta.opening2027;
+      let r100=0,r50=0,r25=0,u100=0,u50=0,u25=0;
+      db.stampReceive.forEach(x => { r100+=+x.q100||0; r50+=+x.q50||0; r25+=+x.q25||0; });
+      db.dailyWork.forEach(x => { const d=+x.deedPrint||0; u100+=d; u50+=d*3; u25+=d*2; });
+      db.voidEntries.forEach(x => { const q=+x.qty||0; if(String(x.denom).includes('100'))u100+=q; if(String(x.denom).includes('50'))u50+=q; if(String(x.denom).includes('25'))u25+=q; });
+      [...db.correctionFee, ...db.managementUse].forEach(x => { u100+=+x.q100||0; u50+=+x.q50||0; u25+=+x.q25||0; });
+      const c100=op.q100+r100-u100, c50=op.q50+r50-u50, c25=op.q25+r25-u25;
+      const statusOf = q => q < 0 ? 'Negative' : (q === 0 ? 'Out' : (q < 150 ? 'Low' : 'OK'));
+      return {
+        rows: [
+          ['100 Tk',102,op.q100,r100,u100,c100,c100*102,statusOf(c100)],
+          ['50 Tk',52,op.q50,r50,u50,c50,c50*52,statusOf(c50)],
+          ['25 Tk',27,op.q25,r25,u25,c25,c25*27,statusOf(c25)]
+        ],
+        qty: c100+c50+c25, val: c100*102+c50*52+c25*27,
+        alerts: [c100<=0?'100 Tk ('+c100+')':'', c50<150?'50 Tk ('+c50+')':'', c25<150?'25 Tk ('+c25+')':''].filter(Boolean)
+      };
+    }
+    function employeeStock() {
+      const staff = getWorkEmployees();
+      const map = {};
+      const ensure = name => {
+        const k = (name || 'Unassigned').trim() || 'Unassigned';
+        if (!map[k]) map[k] = {
+          employee: k,
+          r100:0, r50:0, r25:0,
+          deeds:0, d100:0, d50:0, d25:0,
+          v100:0, v50:0, v25:0,
+          c100:0, c50:0, c25:0,
+          m100:0, m50:0, m25:0,
+          u100:0, u50:0, u25:0,
+          h100:0, h50:0, h25:0,
+          totalPcs:0, valueBDT:0
+        };
+        return map[k];
+      };
+      staff.forEach(ensure);
+      (db.stampReceive || []).forEach(x => {
+        const e = ensure(x.employee || x.receivedBy || 'Unassigned');
+        e.r100 += +x.q100 || 0; e.r50 += +x.q50 || 0; e.r25 += +x.q25 || 0;
+      });
+      (db.dailyWork || []).forEach(x => {
+        const e = ensure(x.employee || 'Unassigned');
+        const d = +x.deedPrint || 0;
+        e.deeds += d; e.d100 += d; e.d50 += d * 3; e.d25 += d * 2;
+      });
+      (db.voidEntries || []).forEach(x => {
+        const e = ensure(x.employee || 'Unassigned');
+        const q = +x.qty || 0;
+        if (String(x.denom).includes('100')) e.v100 += q;
+        if (String(x.denom).includes('50')) e.v50 += q;
+        if (String(x.denom).includes('25')) e.v25 += q;
+      });
+      (db.correctionFee || []).forEach(x => {
+        const e = ensure(x.employee || 'Unassigned');
+        e.c100 += +x.q100 || 0; e.c50 += +x.q50 || 0; e.c25 += +x.q25 || 0;
+      });
+      (db.managementUse || []).forEach(x => {
+        const e = ensure(x.employee || 'Unassigned');
+        e.m100 += +x.q100 || 0; e.m50 += +x.q50 || 0; e.m25 += +x.q25 || 0;
+      });
+      const rows = Object.values(map).map(e => {
+        e.u100 = e.d100 + e.v100 + e.c100 + e.m100;
+        e.u50  = e.d50  + e.v50  + e.c50  + e.m50;
+        e.u25  = e.d25  + e.v25  + e.c25  + e.m25;
+        e.h100 = e.r100 - e.u100;
+        e.h50  = e.r50  - e.u50;
+        e.h25  = e.r25  - e.u25;
+        e.totalPcs = e.h100 + e.h50 + e.h25;
+        e.valueBDT = e.h100 * 102 + e.h50 * 52 + e.h25 * 27;
+        const status = (e.h100 < 0 || e.h50 < 0 || e.h25 < 0) ? 'Negative' : (e.totalPcs === 0 ? 'Empty' : 'OK');
+        return { ...e, status };
+      }).sort((a, b) => a.employee.localeCompare(b.employee));
+      return rows;
+    }
+
+    const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    function tbl(id, h, rows) {
+      document.getElementById(id).innerHTML =
+        '<thead><tr>' + h.map(x=>`<th>${x}</th>`).join('') + '</tr></thead><tbody>' +
+        (rows.length ? rows.map(r=>'<tr>'+r.map(c=>`<td>${c??''}</td>`).join('')+'</tr>').join('')
+        : `<tr><td colspan="${h.length}" style="text-align:center;color:var(--muted)">No entries</td></tr>`) + '</tbody>';
+    }
+    function getWorkEmployees() {
+      const set = new Set((db.meta && db.meta.staff) || []);
+      (db.dailyWork || []).forEach(r => { if (r.employee) set.add(r.employee); });
+      return [...set].sort();
+    }
+
+    function openPrintDoc(title, bodyHtml) {
+      const win = window.open('', '_blank', 'width=1024,height=768');
+      if (!win) return window.print();
+      win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title} — IHRL 2027</title>
+        <style>
+          body{font-family:"Segoe UI",Arial,sans-serif;margin:24px;color:#24191b}
+          h2{color:#990b22;margin:0 0 4px}
+          .sub{font-size:12px;color:#6e5a5f;margin-bottom:14px}
+          .emp-block{margin-bottom:22px;page-break-after:always}
+          .emp-block:last-child{page-break-after:auto}
+          table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px}
+          th,td{border:1px solid #dccbb2;padding:6px 8px;text-align:left}
+          th{background:#fdf6e4;color:#990b22}
+          .tot{font-weight:700;background:#faf7f2}
+          @media print{.emp-block{page-break-after:always}.emp-block:last-child{page-break-after:auto}}
+        </style></head><body>${bodyHtml}<script>window.onload=function(){setTimeout(function(){window.print();},200);};<\/script></body></html>`);
+      win.document.close();
+    }
+
+    function printAllReportsPDF() {
+      const reportTabs = [
+        ['tab-dashboard', 'Dashboard & 2027 Stock In Hand'],
+        ['tab-daily', 'Work Sheet Ledger'],
+        ['tab-receive', 'Receiving Stamp Ledger'],
+        ['tab-empstock', 'Employee Stamp In Hand Ledger'],
+        ['tab-void', 'Void Stamp Log Ledger'],
+        ['tab-correction', 'Correction Stamp & Fee Ledger'],
+        ['tab-mgmt', 'Management Use Ledger'],
+        ['tab-p2026', 'Purchase Stamp Ledger 2026'],
+        ['tab-u2026', 'Stamp Usage Summary 2026'],
+        ['tab-u2027', 'Stamp Usage Summary 2027'],
+        ['tab-p2027', 'Purchase 2027 Ledger'],
+        ['tab-audit', 'Bridge Audit Log']
+      ];
+      const sectionsHtml = reportTabs.map(([id, title]) => {
+        const panel = document.getElementById(id);
+        if (!panel) return '';
+        const clone = panel.cloneNode(true);
+        clone.querySelectorAll('.write-only, .admin-only, .no-print, button, select, input').forEach(el => el.remove());
+        return `<div class="rep-page"><h3>${esc(title)}</h3>${clone.innerHTML}</div>`;
+      }).join('');
+      const win = window.open('', '_blank', 'width=1080,height=800');
+      if (!win) return window.print();
+      win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>All Reports — IHRL 2027</title>
+        <style>
+          body { font-family: "Segoe UI", Arial, sans-serif; margin: 22px; color: #24191b; }
+          .hdr { border-bottom: 3px solid #c59b27; padding-bottom: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; }
+          .hdr h2 { margin: 0; color: #c8102e; font-size: 21px; }
+          .rep-page { page-break-after: always; margin-bottom: 24px; }
+          .rep-page:last-child { page-break-after: auto; }
+          .rep-page h3 { color: #990b22; border-bottom: 1px solid #e6d8c3; padding-bottom: 6px; margin: 0 0 10px; }
+          table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 12px; }
+          th, td { border: 1px solid #dccbb2; padding: 5px 7px; text-align: left; }
+          th { background: #fdf6e4; color: #990b22; }
+        </style></head><body>
+        <div class="hdr">
+          <div><h2>IHRL CRM & Stamp Inventory — Complete Reports 2027</h2><div style="font-size:12px;color:#6e5a5f">Istanbul Hotel & Resort Ltd.</div></div>
+          <div style="font-size:12px;color:#6e5a5f;text-align:right">Generated: ${esc(new Date().toLocaleString('en-GB'))}</div>
+        </div>
+        ${sectionsHtml}
+        <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
+      </body></html>`);
+      win.document.close();
+    }
+
+    function buildWorkTableHtml(rows) {
+      if (!rows.length) return '<p style="font-size:12px;color:#6e5a5f">No work entries found.</p>';
+      const totals = {deedPrint:0,subKabla:0,erp:0,noteSheet:0,investorCall:0,deedDelivery:0,deedCopy:0,fileMgmt:0,others:0,total:0};
+      rows.forEach(r => Object.keys(totals).forEach(k => totals[k] += r[k] || 0));
+      return `<table><thead><tr><th>Period</th><th>Employee</th><th>Deed</th><th>Sub</th><th>ERP</th><th>Note</th><th>Call</th><th>Del</th><th>Copy</th><th>File</th><th>Other</th><th>Total</th></tr></thead><tbody>` +
+        rows.map(r => `<tr><td>${r.period}</td><td>${r.employee}</td><td>${r.deedPrint}</td><td>${r.subKabla}</td><td>${r.erp}</td><td>${r.noteSheet}</td><td>${r.investorCall}</td><td>${r.deedDelivery}</td><td>${r.deedCopy}</td><td>${r.fileMgmt}</td><td>${r.others}</td><td><b>${r.total}</b></td></tr>`).join('') +
+        `<tr class="tot"><td colspan="2">Total</td><td>${totals.deedPrint}</td><td>${totals.subKabla}</td><td>${totals.erp}</td><td>${totals.noteSheet}</td><td>${totals.investorCall}</td><td>${totals.deedDelivery}</td><td>${totals.deedCopy}</td><td>${totals.fileMgmt}</td><td>${totals.others}</td><td>${totals.total}</td></tr></tbody></table>`;
+    }
+
+    function printLedger(panelId, title) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return window.print();
+      const clone = panel.cloneNode(true);
+      clone.querySelectorAll('.write-only, .admin-only, .no-print, button, select, input').forEach(el => el.remove());
+      const win = window.open('', '_blank', 'width=1024,height=768');
+      if (!win) return window.print();
+      win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title} — IHRL 2027</title>
+        <style>
+          body { font-family: "Segoe UI", Arial, sans-serif; margin: 24px; color: #24191b; }
+          .hdr { border-bottom: 3px solid #c59b27; padding-bottom: 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; }
+          .hdr h2 { margin: 0; color: #c8102e; font-size: 20px; }
+          .hdr .meta { font-size: 12px; color: #6e5a5f; text-align: right; }
+          .card { border: 1px solid #e6d8c3; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
+          table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+          th, td { border: 1px solid #dccbb2; padding: 6px 8px; text-align: left; }
+          th { background: #fdf6e4; color: #990b22; }
+          @media print { body { margin: 10px; } }
+        </style></head><body>
+        <div class="hdr">
+          <div><h2>${title}</h2><div style="font-size:12px;color:#6e5a5f">Istanbul Hotel & Resort Ltd. • CRM & Stamp Inventory 2027</div></div>
+          <div class="meta">Generated: ${new Date().toLocaleString('en-GB')}<br/>HQ: Road 15, House 44, 2nd Floor, Jobeda Villa</div>
+        </div>
+        ${clone.innerHTML}
+        <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 200); };<\/script>
+      </body></html>`);
+      win.document.close();
+    }
+
+
+    let editState = null;
+
+    function openRowEditor(collection, index) {
+      if (!canWrite()) { if (confirm('Edit korte Admin/Editor PIN lagbe. PIN modal khulbo?')) openAuth(); return; }
+      const arr = db[collection];
+      if (!arr || !arr[index]) return;
+      editState = { collection, index };
+      const item = arr[index];
+      const fields = Object.keys(item).filter(k => k !== 'id' && k !== 'sl');
+      const formHtml = fields.map(k => {
+        const val = item[k] ?? '';
+        const isNum = typeof val === 'number' || ['deedPrint','subKabla','erp','noteSheet','investorCall','deedDelivery','deedCopy','fileMgmt','others','q100','q50','q25','qty','fee','p100','a100','c100','ca100','g100','p50','a50','c50','ca50','g50','p25','a25','c25','ca25','g25','grandTotal','deeds','r100','r50','r25','amt100','amt50','amt25','total'].includes(k);
+        return `<div><label>${k}</label><input id="ed_${k}" type="${isNum ? 'number' : 'text'}" value="${String(val).replace(/"/g,'&quot;')}" /></div>`;
+      }).join('');
+      let modal = document.getElementById('editModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'editModal';
+        modal.style.cssText = 'display:flex;position:fixed;inset:0;background:rgba(36,25,27,0.55);align-items:center;justify-content:center;z-index:60';
+        modal.innerHTML = `<div class="card" style="width:min(540px,94vw);max-height:86vh;overflow:auto">
+          <h3 style="margin:0 0 10px;color:var(--crimson)">Edit Entry</h3>
+          <div id="editFields" class="row"></div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+            <button type="button" class="secondary" onclick="closeEditModal()">Cancel</button>
+            <button type="button" onclick="saveRowEdit()">Save Changes</button>
+          </div>
+        </div>`;
+        document.body.appendChild(modal);
+      }
+      document.getElementById('editFields').innerHTML = formHtml;
+      modal.style.display = 'flex';
+    }
+
+    function closeEditModal() {
+      const m = document.getElementById('editModal');
+      if (m) m.style.display = 'none';
+      editState = null;
+    }
+
+    function saveRowEdit() {
+      if (!editState || !canWrite()) return;
+      const { collection, index } = editState;
+      const item = db[collection][index];
+      if (!item) return;
+      Object.keys(item).forEach(k => {
+        const el = document.getElementById('ed_' + k);
+        if (!el) return;
+        const raw = el.value;
+        item[k] = (el.type === 'number') ? (+raw || 0) : raw;
+      });
+      if (collection === 'purchase2026') {
+        item.a100 = (+item.q100 || 0) * (+item.p100 || 100);
+        item.ca100 = (+item.q100 || 0) * (+item.c100 || 2);
+        item.g100 = item.a100 + item.ca100;
+        item.a50 = (+item.q50 || 0) * (+item.p50 || 50);
+        item.ca50 = (+item.q50 || 0) * (+item.c50 || 2);
+        item.g50 = item.a50 + item.ca50;
+        item.a25 = (+item.q25 || 0) * (+item.p25 || 25);
+        item.ca25 = (+item.q25 || 0) * (+item.c25 || 2);
+        item.g25 = item.a25 + item.ca25;
+        item.grandTotal = item.g100 + item.g50 + item.g25;
+      }
+      addLog('edit_' + collection, session.actor + ' | row #' + (index + 1));
+      closeEditModal();
+      ['dw_date','sr_date','vo_date','cf_date','mu_date'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', () => { el.dataset.userTouched = '1'; });
+    });
+    applyCurrentDateDefaults();
+    render();
+    setInterval(() => {
+      const hdrDate = document.getElementById('liveDateBadge');
+      if (hdrDate) hdrDate.textContent = getFullDateTimeLabel();
+    }, 1000);
+      if (gsUrl) {
+        fetch(gsUrl, {
+          method: 'POST',
+          headers: {'Content-Type': 'text/plain;charset=utf-8'},
+          body: JSON.stringify({action: 'push_all', pin, data: db})
+        }).catch(() => {});
+      }
+    }
+
+    function deleteRowEntry(collection, index) {
+      if (!canWrite()) { if (confirm('Delete korte Admin/Editor PIN lagbe. PIN modal khulbo?')) openAuth(); return; }
+      if (!confirm('Ei row-ta delete korben?')) return;
+      db[collection].splice(index, 1);
+      if (collection === 'correctionFee' || collection === 'managementUse') {
+        db[collection].forEach((r, i) => r.sl = i + 1);
+      }
+      addLog('delete_' + collection, session.actor + ' | row #' + (index + 1));
+      render();
+      if (gsUrl) {
+        fetch(gsUrl, {
+          method: 'POST',
+          headers: {'Content-Type': 'text/plain;charset=utf-8'},
+          body: JSON.stringify({action: 'push_all', pin, data: db})
+        }).catch(() => {});
+      }
+    }
+
+
+    const FILTER_CFG = [
+      { key: 'daily', col: 'dailyWork', tableId: 'dailyTable', dateField: 'date', title: 'Work Sheet Ledger' },
+      { key: 'receive', col: 'stampReceive', tableId: 'receiveTable', dateField: 'date', title: 'Receiving Stamp Ledger' },
+      { key: 'void', col: 'voidEntries', tableId: 'voidTable', dateField: 'date', title: 'Void Stamp Log Ledger' },
+      { key: 'correction', col: 'correctionFee', tableId: 'correctionTable', dateField: 'mrDate', title: 'Correction Stamp & Fee Ledger' },
+      { key: 'mgmt', col: 'managementUse', tableId: 'mgmtTable', dateField: 'date', title: 'Management Use Ledger' }
+    ];
+    const tabFilterState = {
+      daily: { mode: 'current', month: '2026-12', year: '2026' },
+      receive: { mode: 'current', month: '2027-01', year: '2027' },
+      void: { mode: 'current', month: '2027-01', year: '2027' },
+      correction: { mode: 'current', month: '2027-01', year: '2027' },
+      mgmt: { mode: 'current', month: '2027-01', year: '2027' }
+    };
+
+    function getCurrentYM() {
+      const now = new Date();
+      return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+    }
+
+    function collectAvailablePeriods(col, dateField) {
+      const months = new Set([getCurrentYM(), '2026-12', '2027-01']);
+      const years = new Set([String(new Date().getFullYear()), '2026', '2027']);
+      (db[col] || []).forEach(r => {
+        const p = parseYM(r && r[dateField]);
+        if (p && p.ym) months.add(p.ym);
+        if (p && p.year) years.add(p.year);
+      });
+      return {
+        months: [...months].sort().reverse(),
+        years: [...years].sort().reverse()
+      };
+    }
+
+    function getFilteredEntries(tabKey) {
+      const cfg = FILTER_CFG.find(c => c.key === tabKey);
+      if (!cfg) return [];
+      const arr = db[cfg.col] || [];
+      const st = tabFilterState[tabKey] || { mode: 'current', month: getCurrentYM(), year: String(new Date().getFullYear()) };
+      const curYM = getCurrentYM();
+      const curYear = curYM.slice(0, 4);
+      const indexed = arr.map((item, idx) => ({ item, idx, parsed: parseYM(item && item[cfg.dateField]) }));
+      if (st.mode === 'monthly') {
+        const targetYM = st.month || curYM;
+        return indexed.filter(x => x.parsed && x.parsed.ym === targetYM);
+      }
+      if (st.mode === 'yearly') {
+        const targetYear = st.year || curYear;
+        return indexed.filter(x => x.parsed && x.parsed.year === targetYear);
+      }
+      if (st.mode === 'all') return indexed;
+      const todayISO = getTodayISO();
+      return indexed.filter(x => {
+        const d = x.item && x.item[cfg.dateField];
+        if (!d) return false;
+        const m = String(d).match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+        if (m) {
+          const iso = m[1] + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[3]).padStart(2, '0');
+          return iso === todayISO;
+        }
+        return false;
+      });
+    }
+
+    function setTabFilterMode(tabKey, mode) {
+      if (!tabFilterState[tabKey]) tabFilterState[tabKey] = { mode: 'current', month: getCurrentYM(), year: '2026' };
+      tabFilterState[tabKey].mode = mode;
+      render();
+    }
+
+    function setTabFilterMonth(tabKey, month) {
+      if (!tabFilterState[tabKey]) tabFilterState[tabKey] = { mode: 'monthly', month, year: month.slice(0, 4) };
+      tabFilterState[tabKey].month = month;
+      tabFilterState[tabKey].mode = 'monthly';
+      render();
+    }
+
+    function setTabFilterYear(tabKey, year) {
+      if (!tabFilterState[tabKey]) tabFilterState[tabKey] = { mode: 'yearly', month: year + '-01', year };
+      tabFilterState[tabKey].year = year;
+      tabFilterState[tabKey].mode = 'yearly';
+      render();
+    }
+
+    function renderFilterBars() {
+      const monthNames = {
+        '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr', '05': 'May', '06': 'Jun',
+        '07': 'Jul', '08': 'Aug', '09': 'Sep', '10': 'Oct', '11': 'Nov', '12': 'Dec'
+      };
+      FILTER_CFG.forEach(cfg => {
+        const panel = document.getElementById('tab-' + cfg.key);
+        if (!panel) return;
+        const tableWrap = panel.querySelector('.table-wrap');
+        if (!tableWrap) return;
+        let bar = document.getElementById('filterBar-' + cfg.key);
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.id = 'filterBar-' + cfg.key;
+          bar.className = 'card no-print';
+          bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;margin-bottom:8px';
+          tableWrap.parentNode.insertBefore(bar, tableWrap);
+        }
+        const st = tabFilterState[cfg.key];
+        const periods = collectAvailablePeriods(cfg.col, cfg.dateField);
+        const filtered = getFilteredEntries(cfg.key);
+        const activeLabel = st.mode === 'monthly'
+          ? ('Monthly: ' + st.month)
+          : st.mode === 'yearly'
+            ? ('Yearly: ' + st.year)
+            : st.mode === 'all' ? 'All Records' : ('Current Date: ' + getFullDateLabel(getTodayISO()));
+
+        const monthOpts = periods.months.map(ym => {
+          const [y, m] = ym.split('-');
+          const lbl = (monthNames[m] || m) + ' ' + y;
+          return `<option value="${esc(ym)}" ${st.month === ym ? 'selected' : ''}>${esc(lbl)}</option>`;
+        }).join('');
+
+        const yearOpts = periods.years.map(y =>
+          `<option value="${esc(y)}" ${st.year === y ? 'selected' : ''}>${esc(y)}</option>`
+        ).join('');
+
+        const pdfTitle = cfg.title + ' (' + activeLabel + ')';
+        bar.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+            <button type="button" class="${st.mode === 'current' ? '' : 'secondary'}" onclick="setTabFilterMode('${cfg.key}','current')">Current</button>
+            <button type="button" class="${st.mode === 'monthly' ? '' : 'secondary'}" onclick="setTabFilterMode('${cfg.key}','monthly')">Monthly</button>
+            <select aria-label="Select Month" onchange="setTabFilterMonth('${cfg.key}',this.value)" style="width:auto;min-width:125px">${monthOpts}</select>
+            <button type="button" class="${st.mode === 'yearly' ? '' : 'secondary'}" onclick="setTabFilterMode('${cfg.key}','yearly')">Yearly</button>
+            <button type="button" class="${st.mode === 'all' ? '' : 'secondary'}" onclick="setTabFilterMode('${cfg.key}','all')">All</button>
+            <select aria-label="Select Year" onchange="setTabFilterYear('${cfg.key}',this.value)" style="width:auto;min-width:105px">${yearOpts}</select>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <span class="badge">${esc(activeLabel)} • ${filtered.length} row(s)</span>
+            <button type="button" class="secondary no-print" onclick="printLedger('tab-${cfg.key}', ${JSON.stringify(pdfTitle)})">Report PDF</button>
+          </div>
+        `;
+      });
+    }
+
+    function render() {
+      document.getElementById('roleBadge').textContent = `${session.role.toUpperCase()}: ${session.actor}`;
+      document.querySelectorAll('.write-only').forEach(e=>e.style.display=canWrite()?'':'none');
+      document.querySelectorAll('.admin-only').forEach(e=>e.style.display=isAdmin()?'':'none');
+      document.querySelectorAll('header button.gold').forEach(b=>b.disabled=!canWrite());
+      document.getElementById('quickGsUrl').value = gsUrl;
+      applyCurrentDateDefaults();
+      const todayISO = getTodayISO();
+      const fullToday = getFullDateLabel(todayISO);
+      const cdt = document.getElementById('currDateTitle');
+      if (cdt) cdt.textContent = fullToday;
+      const dToday = (db.dailyWork || []).filter(r => r.date === todayISO);
+      const rToday = (db.stampReceive || []).filter(r => r.date === todayISO);
+      const vToday = (db.voidEntries || []).filter(r => r.date === todayISO);
+      const cToday = (db.correctionFee || []).filter(r => r.mrDate === todayISO);
+      const mToday = (db.managementUse || []).filter(r => r.date === todayISO);
+      const sumPcs = (arr, k1='q100', k2='q50', k3='q25') => arr.reduce((s,x)=>s+(+x[k1]||0)+(+x[k2]||0)+(+x[k3]||0),0);
+      const deedsToday = dToday.reduce((s,x)=>s+(+x.deedPrint||0),0);
+      const voidToday = vToday.reduce((s,x)=>s+(+x.qty||0),0);
+      const feeToday = cToday.reduce((s,x)=>s+(+x.fee||0),0);
+      tbl('currDateSummaryTable',
+        ['Date','Full Day','Work Entries','Deeds Printed','Stamp Received (Pcs)','Void Stamps','Corrections (Fee BDT)','Mgmt Use (Pcs)'],
+        [[
+          todayISO, fullToday, dToday.length, deedsToday,
+          sumPcs(rToday), voidToday, feeToday.toLocaleString(), sumPcs(mToday)
+        ]]
+      );
+      const st = stock();
+      const p26 = db.purchase2026.reduce((s,r)=>s+r.grandTotal,0);
+      const d26 = db.usage2026.reduce((s,r)=>s+(r.deeds||0),0);
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="card"><div class="k">2026 Purchase</div><div class="v">${p26.toLocaleString()} BDT</div></div>
+        <div class="card"><div class="k">2026 Deeds</div><div class="v">${d26.toLocaleString()}</div></div>
+        <div class="card"><div class="k">2027 Stock</div><div class="v">${st.qty.toLocaleString()} pcs</div></div>
+        <div class="card"><div class="k">2027 Value</div><div class="v">${st.val.toLocaleString()} BDT</div></div>`;
+      const alertEl = document.getElementById('stockAlert');
+      if (st.alerts && st.alerts.length) { alertEl.style.display='block'; alertEl.textContent='Stock Alert: ' + st.alerts.join(' • '); }
+      else { alertEl.style.display='none'; }
+      tbl('stockTable',['Denom','Cost','Open','Recv','Used','Close','Value','Status'],st.rows);
+      const workRows = db.dailyWork.map(r=>[r.date,r.employee,r.deedPrint,r.subKabla,r.erp,r.noteSheet,r.investorCall,r.deedDelivery,r.deedCopy,r.fileMgmt,r.others,(+r.deedPrint||0)+(+r.subKabla||0)+(+r.erp||0)+(+r.noteSheet||0)+(+r.investorCall||0)+(+r.deedDelivery||0)+(+r.deedCopy||0)+(+r.fileMgmt||0)+(+r.others||0)]);
+      const workHdr = ['Date','Employee','Deed','Sub','ERP','Note','Call','Del','Copy','File','Other','Total'];
+      tbl('dashWorkTable', workHdr, workRows);
+      document.getElementById('staffList').innerHTML = db.meta.staff.map(s=>`<li>${s}</li>`).join('');
+      document.getElementById('signOffList').innerHTML = db.meta.signatories.map(s=>`<span class="badge">${s}</span>`).join('');
+      document.getElementById('dw_emp').innerHTML = db.meta.staff.map(s=>`<option>${s}</option>`).join('');
+      const empOpts = db.meta.staff.map(s=>`<option>${esc(s)}</option>`).join('');
+      ['sr_emp','vo_emp','cf_emp','mu_emp'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=empOpts;});
+      renderFilterBars();
+      const fDaily = getFilteredEntries('daily');
+      const fReceive = getFilteredEntries('receive');
+      const fVoid = getFilteredEntries('void');
+      const fCorrection = getFilteredEntries('correction');
+      const fMgmt = getFilteredEntries('mgmt');
+      tbl('dailyTable', workHdr, fDaily.map(({item:r})=>[r.date,r.employee,r.deedPrint,r.subKabla,r.erp,r.noteSheet,r.investorCall,r.deedDelivery,r.deedCopy,r.fileMgmt,r.others,(+r.deedPrint||0)+(+r.subKabla||0)+(+r.erp||0)+(+r.noteSheet||0)+(+r.investorCall||0)+(+r.deedDelivery||0)+(+r.deedCopy||0)+(+r.fileMgmt||0)+(+r.others||0)]));
+      tbl('receiveTable',['Date','Challan','Source','Issued To','100','50','25','Total','Verified','Remarks'],fReceive.map(({item:r})=>[r.date,r.challan,r.source,r.employee||r.receivedBy||'',r.q100,r.q50,r.q25,(+r.q100||0)+(+r.q50||0)+(+r.q25||0),r.verifiedBy,r.remarks]));
+      const empRows = employeeStock();
+      tbl('dashEmpStockTable',['Employee','Recv (100/50/25)','Deeds','Used (100/50/25)','In Hand 100','In Hand 50','In Hand 25','Total Pcs','Value (BDT)','Status'],empRows.map(e=>[
+        esc(e.employee),
+        `${e.r100}/${e.r50}/${e.r25}`,
+        e.deeds,
+        `${e.u100}/${e.u50}/${e.u25}`,
+        `<b>${e.h100}</b>`,`<b>${e.h50}</b>`,`<b>${e.h25}</b>`,
+        `<b>${e.totalPcs}</b>`,e.valueBDT.toLocaleString(),e.status
+      ]));
+      tbl('empStockTable',['Employee','Recv 100','Recv 50','Recv 25','Deeds','Deed Usage','Void (100/50/25)','Corr (100/50/25)','Mgmt (100/50/25)','In Hand 100','In Hand 50','In Hand 25','Total Pcs','Value (BDT)','Status'],empRows.map(e=>[
+        esc(e.employee),e.r100,e.r50,e.r25,e.deeds,`${e.d100}/${e.d50}/${e.d25}`,
+        `${e.v100}/${e.v50}/${e.v25}`,`${e.c100}/${e.c50}/${e.c25}`,`${e.m100}/${e.m50}/${e.m25}`,
+        `<b>${e.h100}</b>`,`<b>${e.h50}</b>`,`<b>${e.h25}</b>`,
+        `<b>${e.totalPcs}</b>`,e.valueBDT.toLocaleString(),e.status
+      ]));
+      tbl('voidTable',['Date','Ref','Denom','Qty','Reason','Approved','Remarks'],fVoid.map(({item:r})=>[r.date,r.ref,r.denom,r.qty,r.reason,r.approvedBy,r.remarks]));
+      tbl('correctionTable',['SL','MR','Date','Name','Phone','Ref','Fee','100','50','25','Notes'],fCorrection.map(({item:r})=>[r.sl,r.mrNo,r.mrDate,r.name,r.phone,r.ref,r.fee,r.q100,r.q50,r.q25,r.notes]));
+      tbl('mgmtTable',['SL','Date','Dept','100','50','25','Notes'],fMgmt.map(({item:r})=>[r.sl,r.date,r.dept,r.q100,r.q50,r.q25,r.notes]));
+      tbl('p2026Table',['Month','100 Qty','100 Ground','50 Qty','50 Ground','25 Qty','25 Ground','Grand Total'],db.purchase2026.map(r=>[r.month,r.q100,r.g100,r.q50,r.g50,r.q25,r.g25,r.grandTotal]));
+      const u26Rows = db.usage2026.map(r=>[r.period==='December Current Stock'?'Current Stock':r.period,r.deeds,r.q100,r.q50,r.q25,r.total,r.remarks]);
+      tbl('u2026Table',['Period','Deeds','100','50','25','Total','Remarks'],u26Rows);
+      const op27 = db.meta.opening2027;
+      let r100=0,r50=0,r25=0,deeds27=0,u100=0,u50=0,u25=0,v100=0,v50=0,v25=0,c100=0,c50=0,c25=0,m100=0,m50=0,m25=0;
+      db.stampReceive.forEach(x=>{r100+=+x.q100||0;r50+=+x.q50||0;r25+=+x.q25||0;});
+      db.dailyWork.forEach(x=>{const d=+x.deedPrint||0;deeds27+=d;u100+=d;u50+=d*3;u25+=d*2;});
+      db.voidEntries.forEach(x=>{const q=+x.qty||0;if(String(x.denom).includes('100'))v100+=q;if(String(x.denom).includes('50'))v50+=q;if(String(x.denom).includes('25'))v25+=q;});
+      db.correctionFee.forEach(x=>{c100+=+x.q100||0;c50+=+x.q50||0;c25+=+x.q25||0;});
+      db.managementUse.forEach(x=>{m100+=+x.q100||0;m50+=+x.q50||0;m25+=+x.q25||0;});
+      const t100=u100+v100+c100+m100, t50=u50+v50+c50+m50, t25=u25+v25+c25+m25;
+      const totAmt27=t100*102+t50*52+t25*27;
+      const cl100=op27.q100+r100-t100, cl50=op27.q50+r50-t50, cl25=op27.q25+r25-t25;
+      const clVal27=cl100*102+cl50*52+cl25*27;
+      document.getElementById('u2027Heading').textContent='Stamp Usage Summary 2027 ('+totAmt27.toLocaleString()+' BDT)';
+      tbl('u2027Table',['Period','Deeds','100','50','25','Total','Remarks'],[
+        ['Opening Stock 2027',0,op27.q100,op27.q50,op27.q25,op27.valueBDT,'Carried forward from Dec 2026'],
+        ['Stamp Received 2027',0,r100,r50,r25,(r100*102+r50*52+r25*27),'Receiving Stamp Ledger'],
+        ['Deeds Printed 2027',deeds27,u100,u50,u25,(u100*102+u50*52+u25*27),'100x1 + 50x3 + 25x2 per deed'],
+        ['Management Use',0,m100,m50,m25,(m100*102+m50*52+m25*27),'Internal management usage'],
+        ['Void Stamps',0,v100,v50,v25,(v100*102+v50*52+v25*27),'Void Stamp Log'],
+        ['Correction With FEE',0,c100,c50,c25,(c100*102+c50*52+c25*27),'Correction Stamp & Fee'],
+        ['Current Stock',0,cl100,cl50,cl25,clVal27,'Live 2027 closing stock']
+      ]);
+      tbl('p2027Table',['Month','100','50','25','Remarks'],db.purchase2027.map(r=>[r.month,r.q100,r.q50,r.q25,r.remarks]));
+      const base = location.href.split('?')[0];
+      tbl('tokensTable',['Token','Label','Exp','Status','Link','Action'],(db.shareTokens||[]).map((t,i)=>[
+        t.token,t.label,t.expiresAt,t.active?'ACTIVE':'REVOKED',
+        `<input class="mono" value="${base}?view_token=${encodeURIComponent(t.token)}" readonly onclick="this.select()" style="width:270px" />`,
+        `<button type="button" class="secondary" onclick="revokeTok('${t.token}')">Revoke</button> <button type="button" class="secondary" onclick="openRowEditor('shareTokens',${i})">Edit</button> <button type="button" class="secondary" onclick="deleteRowEntry('shareTokens',${i})">Del</button>`
+      ]));
+      tbl('auditTable',['Time','Action','Summary'],db.auditLog.slice().reverse().map(r=>[r.timestamp,r.action,r.summary]));
+      const actBtn = (col, i) => canWrite()
+        ? `<button type="button" class="secondary no-print" style="padding:4px 8px;font-size:11.5px" onclick="openRowEditor('${col}',${i})">Edit</button> <button type="button" class="secondary no-print" style="padding:4px 8px;font-size:11.5px" onclick="deleteRowEntry('${col}',${i})">Del</button>`
+        : '<span style="color:var(--muted)">View</span>';
+      const attachActions = (tableId, col, items, mapIndex) => {
+        const tb = document.querySelector('#' + tableId + ' tbody');
+        if (!tb) return;
+        const thRow = document.querySelector('#' + tableId + ' thead tr');
+        if (thRow && !thRow.querySelector('.act-th')) {
+          const th = document.createElement('th'); th.className = 'act-th no-print'; th.textContent = 'Actions'; thRow.appendChild(th);
+        }
+        [...tb.rows].forEach((tr, i) => {
+          if (items[i]) {
+            const realIdx = mapIndex ? mapIndex(i, items.length) : i;
+            const td = document.createElement('td'); td.className = 'no-print'; td.innerHTML = actBtn(col, realIdx); tr.appendChild(td);
+          }
+        });
+      };
+      const attachFiltered = (tableId, col, entries) => {
+        const tb = document.querySelector('#' + tableId + ' tbody');
+        if (!tb) return;
+        const thRow = document.querySelector('#' + tableId + ' thead tr');
+        if (thRow && !thRow.querySelector('.act-th')) {
+          const th = document.createElement('th'); th.className = 'act-th no-print'; th.textContent = 'Actions'; thRow.appendChild(th);
+        }
+        [...tb.rows].forEach((tr, i) => {
+          const entry = entries[i];
+          if (entry) {
+            const td = document.createElement('td'); td.className = 'no-print'; td.innerHTML = actBtn(col, entry.idx); tr.appendChild(td);
+          }
+        });
+      };
+      attachFiltered('dailyTable', 'dailyWork', fDaily);
+      attachActions('dashWorkTable', 'dailyWork', db.dailyWork);
+      attachFiltered('receiveTable', 'stampReceive', fReceive);
+      attachFiltered('voidTable', 'voidEntries', fVoid);
+      attachFiltered('correctionTable', 'correctionFee', fCorrection);
+      attachFiltered('mgmtTable', 'managementUse', fMgmt);
+      attachActions('p2026Table', 'purchase2026', db.purchase2026);
+      attachActions('u2026Table', 'usage2026', db.usage2026);
+      attachActions('p2027Table', 'purchase2027', db.purchase2027);
+      attachActions('auditTable', 'auditLog', db.auditLog.slice().reverse(), (i, len) => len - 1 - i);
+    }
+    function addLog(a,s) { db.auditLog.push({timestamp:new Date().toLocaleString('en-GB',{hour12:false}).replace(',',''),action:a,summary:s}); saveDB(); }
+    function syncRow(action,row) { if(!gsUrl)return; fetch(gsUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,pin,row})}).catch(()=>{}); }
+    function addDailyWork() { if(!canWrite())return; const r={id:'DW-'+String((db.dailyWork.length||0)+1).padStart(3,'0'),date:dw_date.value,employee:dw_emp.value,deedPrint:+dw_deed.value||0,subKabla:+dw_sub.value||0,erp:+dw_erp.value||0,noteSheet:+dw_note.value||0,investorCall:+dw_call.value||0,deedDelivery:+dw_del.value||0,deedCopy:+dw_copy.value||0,fileMgmt:+dw_file.value||0,others:+dw_oth.value||0}; db.dailyWork.push(r); addLog('daily_work',session.actor+' | +1'); render(); syncRow('daily_work',r); }
+    function addStampReceive() { if(!canWrite())return; const r={date:sr_date.value,challan:sr_challan.value,source:sr_source.value,employee:sr_emp.value,q100:+sr_100.value||0,q50:+sr_50.value||0,q25:+sr_25.value||0,verifiedBy:sr_ver.value,remarks:sr_rem.value}; db.stampReceive.push(r); addLog('stamp_receive',session.actor+' | +1'); render(); syncRow('stamp_receive',r); }
+    function addVoidEntry() { if(!canWrite())return; const r={date:vo_date.value,ref:vo_ref.value,employee:vo_emp.value,denom:vo_denom.value,qty:+vo_qty.value||0,reason:vo_reason.value,approvedBy:vo_app.value,remarks:vo_rem.value}; db.voidEntries.push(r); addLog('void_entry',session.actor+' | +1'); render(); syncRow('void_entry',r); }
+    function addCorrectionFee() { if(!canWrite())return; const r={sl:db.correctionFee.length+1,mrNo:cf_mr.value,mrDate:cf_date.value,name:cf_name.value,employee:cf_emp.value,phone:cf_phone.value,ref:cf_ref.value,fee:+cf_fee.value||0,q100:+cf_100.value||0,q50:+cf_50.value||0,q25:+cf_25.value||0,notes:cf_notes.value}; db.correctionFee.push(r); addLog('correction_fee',session.actor+' | +1'); render(); syncRow('correction_fee',r); }
+    function addManagementUse() { if(!canWrite())return; const r={sl:db.managementUse.length+1,date:mu_date.value,dept:mu_dept.value,employee:mu_emp.value,q100:+mu_100.value||0,q50:+mu_50.value||0,q25:+mu_25.value||0,notes:mu_notes.value}; db.managementUse.push(r); addLog('management_use',session.actor+' | +1'); render(); syncRow('management_use',r); }
+    function issueLink() {
+      if(!isAdmin()){ if(confirm('View link generate korte Main Admin PIN lagbe. PIN modal khulbo?')) openAuth(); return; }
+      const rnd = (crypto && crypto.randomUUID) ? crypto.randomUUID().slice(0,6).toUpperCase() : Math.random().toString(36).slice(2,8).toUpperCase();
+      const tok = 'IHRL-VIEW-' + rnd;
+      const lbl = (document.getElementById('linkLabel').value || '').trim() || 'View Link';
+      const exp = document.getElementById('linkExp').value || '2027-12-31';
+      const item = {token:tok,label:lbl,role:'viewer',active:true,createdAt:new Date().toISOString().slice(0,19).replace('T',' '),expiresAt:exp};
+      db.shareTokens.push(item);
+      addLog('issue_view_link',session.actor+' | '+tok);
+      render();
+      document.getElementById('linkFeedback').textContent = 'Generated: ' + tok + (gsUrl ? ' • Syncing to GS...' : ' (Local saved)');
+      if (gsUrl) {
+        fetch(gsUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'issue_view_link',pin,token:tok,label:lbl,expiresAt:exp})})
+          .then(r=>r.json()).then(j=>{ document.getElementById('linkFeedback').textContent = j.ok ? 'Generated & synced to GS: '+tok : 'Generated locally (GS: '+j.error+')'; })
+          .catch(()=>{});
+      }
+    }
+    function revokeTok(tok) {
+      if(!isAdmin())return;
+      const t=db.shareTokens.find(x=>x.token===tok); if(t)t.active=false;
+      addLog('revoke_view_link',session.actor+' | '+tok);
+      render();
+      if(gsUrl) fetch(gsUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'revoke_view_link',pin,tokenToRevoke:tok})}).catch(()=>{});
+    }
+    async function pushAll() {
+      if(!canWrite())return;
+      if(!gsUrl)return alert('Paste GS /exec URL first.');
+      const stEl = document.getElementById('bridgeStatus');
+      stEl.textContent = 'Pushing to Google Sheets...';
+      try {
+        const r = await fetch(gsUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'push_all',pin,data:db})});
+        const j = await r.json();
+        if(j.tokens&&j.tokens.length)db.shareTokens=j.tokens;
+        addLog('push_all',j.summary||j.error||'Synced');
+        stEl.textContent = j.ok ? 'Synced: '+(j.summary||'OK') : 'GS Error: '+(j.error||'Unknown');
+        render();
+        alert(j.ok?'Synced: '+j.summary:'Error: '+j.error);
+      } catch(e) {
+        stEl.textContent = 'Push failed (check URL/CORS)';
+        alert('Push failed: ' + e.message);
+      }
+    }
+    async function pullAll() {
+      if(!gsUrl)return alert('Paste GS /exec URL first.');
+      const stEl = document.getElementById('bridgeStatus');
+      stEl.textContent = 'Pulling from Google Sheets...';
+      try {
+        const q=session.token?`token=${encodeURIComponent(session.token)}`:`pin=${encodeURIComponent(pin)}`;
+        const r=await fetch(`${gsUrl}?action=read_snapshot&${q}`);
+        const j=await r.json();
+        if(!j.ok){ stEl.textContent = 'Pull error: '+j.error; return alert(j.error); }
+        if (j.data) {
+          const cols = ['dailyWork','stampReceive','voidEntries','correctionFee','managementUse','purchase2026','usage2026','purchase2027','deedPrintedInfo','auditLog'];
+          cols.forEach(col => { if (Array.isArray(j.data[col])) db[col] = j.data[col]; });
+          if (j.data.meta && typeof j.data.meta === 'object') db.meta = { ...db.meta, ...j.data.meta };
+          if (j.data.shareTokensRaw) db.shareTokens = j.data.shareTokensRaw.map(x => ({
+            token: x.Token, label: x.Label, role: x.Role || 'viewer',
+            active: String(x.Active).toUpperCase() === 'TRUE' || x.Active === true,
+            createdAt: x.CreatedAt, expiresAt: x.ExpiresAt
+          }));
+          saveDB();
+        }
+        addLog('pull_from_gs',j.role);
+        stEl.textContent = 'Connected ('+j.role+')';
+        render();
+        alert('Connected ('+j.role+')');
+      } catch(e) {
+        stEl.textContent = 'Pull failed (check URL/CORS)';
+        alert('Pull failed: ' + e.message);
+      }
+    }
+    function openAuth() { authModal.style.display='flex'; }
+    function applyAuth() {
+      const p = mPin.value.trim(), t = mTok.value.trim();
+      let matched = false;
+      if (p === 'IHRL-ADMIN-2027') { pin = p; session = { role: 'admin', actor: 'MD Refat Chowdhury Sagor', token: '' }; matched = true; }
+      else if (p === 'IHRL-CRM-2027') { pin = p; session = { role: 'editor', actor: 'Authorized Editor', token: '' }; matched = true; }
+      else if (t) {
+        const f = (db.shareTokens || []).find(x => x.token === t && x.active);
+        const exp = f && f.expiresAt && new Date() > new Date(f.expiresAt + 'T23:59:59');
+        session = (t === 'IHRL-VIEW-2027-AUDIT' || (f && !exp))
+          ? { role: 'viewer', actor: f ? f.label : 'Audit View Link', token: t }
+          : { role: 'unauthorized', actor: 'Invalid/Expired Link', token: t };
+        matched = true;
+      }
+      if (!matched) { alert('Invalid PIN or Token.'); return; }
+      authModal.style.display = 'none';
+      render();
+    }
+    function resetToSeed() {
+      if (!isAdmin()) return alert('Only Main Admin can reset local DB.');
+      if (!confirm('Local browser data reset kore SEED_DB-te firaben?')) return;
+      db = structuredClone(SEED_DB);
+      addLog('reset_seed', session.actor + ' | Reset to v14 seed');
+      render();
+    }
+    
+    function exportCSV() {
+      const rows = db.dailyWork || [];
+      const headers = ['id','date','employee','deedPrint','subKabla','erp','noteSheet','investorCall','deedDelivery','deedCopy','fileMgmt','others'];
+      const escCsv = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const lines = [headers.join(','), ...rows.map(r => headers.map(h => escCsv(r[h])).join(','))];
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv;charset=utf-8'}));
+      a.download = 'ihrl-daily-work-2027.csv';
+      a.click();
+    }
+
+    function exportJSON() { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'})); a.download='ihrl-db-2027.json'; a.click(); }
+    render();
+  </script>
+</body>
+</html>
